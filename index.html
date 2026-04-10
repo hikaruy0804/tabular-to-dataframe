@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Table to DataFrame</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Table → DataFrame</p>
+          <h1>貼り付けるだけで pandas の DataFrame コードに変換</h1>
+          <p class="lead">
+            Excel や Google スプレッドシートからコピーした表をそのまま貼り付けて、確認・修正して、
+            <code>pd.DataFrame(...)</code> をすぐコピーできます。
+          </p>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>1. 表データを貼り付け</h2>
+            <button id="sampleButton" class="ghost-button" type="button">サンプルを入れる</button>
+          </div>
+
+          <label class="field-label" for="inputText">貼り付けテキスト</label>
+          <textarea
+            id="inputText"
+            class="paste-area"
+            placeholder="Excelやスプレッドシートからコピーした表をここに貼り付け"
+          ></textarea>
+
+          <div class="controls">
+            <label>
+              区切り文字
+              <select id="delimiterMode">
+                <option value="auto">自動判定</option>
+                <option value="\t">タブ</option>
+                <option value=",">カンマ</option>
+                <option value=";">セミコロン</option>
+                <option value="|">パイプ</option>
+              </select>
+            </label>
+
+            <label class="checkbox-row">
+              <input id="hasHeader" type="checkbox" checked />
+              1行目をヘッダーとして使う
+            </label>
+          </div>
+
+          <div class="helper-text">
+            現在の判定: <strong id="delimiterLabel">タブ</strong>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>2. 表として確認・修正</h2>
+            <div class="action-row">
+              <button id="addColumnButton" class="ghost-button" type="button">列を追加</button>
+              <button id="addRowButton" class="primary-button" type="button">行を追加</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="previewTable"></table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>3. Python 用コード</h2>
+            <button id="copyPythonButton" class="primary-button" type="button">コードをコピー</button>
+          </div>
+          <pre class="code-block"><code id="pythonOutput"></code></pre>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>補助出力</h2>
+            <button id="copyCsvButton" class="ghost-button" type="button">CSVをコピー</button>
+          </div>
+          <pre class="code-block small"><code id="csvOutput"></code></pre>
+        </section>
+      </main>
+
+      <footer class="footer-note">
+        <span>少量データの試行錯誤を速くするためのシンプルなツールです。</span>
+        <span id="copyBadge" class="copied-badge hidden"></span>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
